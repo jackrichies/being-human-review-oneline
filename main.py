@@ -1,13 +1,26 @@
-import os
+"""A one-sentence product review of being human."""
 
-LINE = (
-    "Stunning graphics and great snacks, but my back forecasts rain, "
-    "my knees file noise complaints on stairs, and sleep is sold "
-    "separately: two stars."
+from pathlib import Path
+
+REVIEW = (
+    "Truly stunning graphics and irresistible snacks, but my back creaks "
+    "theatrically, knees forecast rain, sleep needs constant recharging, "
+    "and comfort is sold separately: two stars."
 )
 
-assert 1 <= len(LINE) <= 180 and len(LINE.split()) <= 25
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
-print(LINE)
+
+def main() -> None:
+    # Gate first: length, word count, one sentence, star-rating ending.
+    words = REVIEW.split()
+    assert 1 <= len(REVIEW) <= 180, f"review is {len(REVIEW)} characters"
+    assert len(words) <= 25, f"review has {len(words)} words"
+    assert REVIEW.endswith("two stars.")
+    assert REVIEW.count(".") == 1
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(REVIEW + "\n", encoding="utf-8")
+    print(REVIEW)
+
+
+if __name__ == "__main__":
+    main()
